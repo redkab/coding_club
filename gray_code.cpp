@@ -1,28 +1,31 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-string toBin(int n, int cap)
+void  printBin(int g, int n)
 {
-    string ans;
-    while(n)
+    string ans(n, '0');
+    int i=n-1;
+    while(g)
     {
-        ans.push_back((n&1) + '0');
-        n>>=1;
+        ans[i--] = (g&1) + '0';
+        g= g>>1;
     }
-    while(ans.length()<cap)ans.push_back('0');
-    reverse(ans.begin(), ans.end());
-    return ans;
+    cout<<ans<<'\n';
 }
 
 
+void solve(int n)
+{
+    int c = 1<<n;
+    for(int i=0; i<c; i++)
+    {
+        int g = i^(i>>1);
+        printBin(g, n);
+    }
+}
 int main()
 {
     int n;
     cin>>n;
-    int power = pow(2, n);
-    for(int i=0; i<power; i++)
-    {
-        cout<<toBin(i, n)<<endl;
-    }
-    return 0;
+    solve(n);
 }
